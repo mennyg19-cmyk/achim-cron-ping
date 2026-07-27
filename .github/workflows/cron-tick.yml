@@ -1,0 +1,27 @@
+name: Sync tick
+
+# Lives in a PUBLIC repo so GitHub Actions minutes are free.
+# Hits the private AchimWebsite /api/cron/tick endpoint.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Hit cron tick
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          CRON_TICK_URL: ${{ secrets.CRON_TICK_URL }}
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o /tmp/body -w "%{http_code}" --max-time 320 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$CRON_TICK_URL")
+          echo "HTTP $code"
+          head -c 2000 /tmp/body || true
+          echo
+          test "$code" = "200"
