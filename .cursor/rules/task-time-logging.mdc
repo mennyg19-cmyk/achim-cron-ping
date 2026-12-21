@@ -1,0 +1,58 @@
+---
+description: Always-on task timing log. Record completed work in .cursor/task-time-log.md; base future time estimates on logged agent timings, not human coding timelines.
+alwaysApply: true
+---
+
+# Task Time Logging (always on)
+
+Keep a persistent agent timing history so estimates stay grounded in what agents actually take, not human coding timelines from training data.
+
+## Log file
+
+Path: `.cursor/task-time-log.md` (repo-rooted, committed).
+
+If the file is missing, create it with a short header and the entry format below, then append.
+
+## When to log
+
+After **every completed task** (feature, fix, rule change, docs update, investigation that reached a clear answer) — before the final user-facing summary, and in the same commit when the task produces a commit.
+
+Skip only: aborted work with no deliverable, or a pure clarification reply with no repo change and no substantive answer.
+
+## What to record
+
+Append one entry per completed task (newest at the **top**, under the header). Include:
+
+| Field | Required | Notes |
+|---|---|---|
+| **When** | yes | ISO-8601 UTC timestamp of completion (`YYYY-MM-DDTHH:MMZ`) |
+| **Task** | yes | One-line summary of what was done |
+| **Elapsed** | yes | Wall-clock from task start to done (e.g. `4m`, `1h 12m`) |
+| **Agents** | yes | How many agents ran (this session + spawned subagents). `1` if solo |
+| **Model** | yes | Primary model used (and others if multiple, comma-separated) |
+| **Notes** | no | Scope caveats, blocked waits, or why timing is skewed |
+
+### Entry format
+
+```markdown
+### YYYY-MM-DDTHH:MMZ — <one-line task summary>
+- **Elapsed:** <duration>
+- **Agents:** <count>
+- **Model:** <model name(s)>
+- **Notes:** <optional>
+```
+
+## Estimating future work
+
+**Before giving any time estimate** (minutes, hours, or relative sizing that implies duration):
+
+1. Read `.cursor/task-time-log.md` (at least recent entries + any similar past tasks).
+2. Base the estimate on **logged agent elapsed times** for comparable work — same kind of change, similar agent/model mix when possible.
+3. Do **not** default to human coding timelines (days/weeks of solo developer effort) from training priors.
+4. If the log has no close match, say so, give a wide range from the nearest analogs, and note the uncertainty.
+
+When stating an estimate, cite the log briefly (e.g. "similar rule/docs tasks in the log took 3–8m").
+
+## Conflict with other rules
+
+Logging is additive and never skips security, gate, or review requirements. If committing the log entry conflicts with "don't commit junk," this file is an intentional committed artifact — stage it explicitly with the task's other files.

@@ -7,14 +7,16 @@ Rules for ALL agents (Cursor, Claude Code, Codex, etc.). Full rulebook: `.cursor
 1. **Ponytail (always on, full)** -- `ponytail.mdc`: ladder, anti-bloat, terse routine chat, **anti-slop always on** (no CLI).
 2. **CodeGraph (always on when indexed)** -- `codegraph.mdc`: deterministic structural index via MCP **or CLI**; hybrid with Read/grep.
 3. **Discipline** -- `workflow.mdc`, `clean-code.mdc`, `git-discipline.mdc`, `vocabulary.mdc` (+ `deploy-awareness.mdc` auto-attached on deploy/env/workflow files).
-4. **Protocols (on demand)** -- rebuild, redesign, review, walkthrough, grill, plan-review, testing, autonomous, subagents, interface-kit, prose-deslop, context-canary.
-5. **README § Rule Preferences** -- standing choices when rules disagree.
+4. **Task time logging (always on)** -- `task-time-logging.mdc`: log completed work to `.cursor/task-time-log.md`; base time estimates on logged agent timings, not human timelines.
+5. **Protocols (on demand)** -- rebuild, redesign, review, walkthrough, grill, plan-review, testing, autonomous, subagents, interface-kit, prose-deslop, context-canary.
+6. **README § Rule Preferences** -- standing choices when rules disagree.
 
 ## Read-Before-Acting Index
 
 | When | Read |
 |---|---|
 | Before any edit | `workflow.mdc` + `ponytail.mdc` + `codegraph.mdc` + `clean-code.mdc` |
+| After completing a task / before time estimates | `task-time-logging.mdc` → append `.cursor/task-time-log.md`; estimate from logged agent timings |
 | Structural code questions | `codegraph.mdc` (MCP or CLI before grep-for-symbol) |
 | Rebuild / redesign / hotfix / cleanup / autonomous / hand off | matching `*-protocol.mdc` |
 | Grill / stress-test a plan | `grill-protocol.mdc` |
